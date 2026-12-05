@@ -155,6 +155,41 @@ each mod.
 
 To make them yourself, see [`convert.sh`](convert.sh).
 
+## Modwerk's Octatrack mods (release `modwerk-e202fa6`)
+
+Ten Octatrack modules from [Modwerk](https://github.com/repeat98/modwerk)'s
+octabam tree (`sdk/octatrack/modules`), at commit `e202fa6`, converted by the
+same converter onto elekloader's Octatrack core (core-ot 0.42, elekloader
+v0.12.1). Each is its author's, under MIT; every notice is in
+[LICENSE](LICENSE). In elekloader's mod shop they are in the **Modwerk's
+mods** group, listed when you tick it.
+
+| file | mod | author | what it does | Modwerk's proof |
+|---|---|---|---|---|
+| `octabam-apply-scene-e202fa6.elemod` | APPLY SCENE | npp1993 | SCENE A or B + YES: that scene's locks become the active Part's base; both scene keys + YES: the crossfader blend. | port |
+| `octabam-bar-led-e202fa6.elemod` | BAR LED | nathangroth | The tempo LED flashes green on the pattern's 1 while playing; the other beats stay red. | hardware |
+| `octabam-direct-jump-kyoti-e202fa6.elemod` | DIRECT JUMP (Kyoti) | Zac-Kyoti | Clock-locked DIRECT JUMP ([PTN]+[YES]): a cued pattern lands on the next step exactly where it would be had it played since PLAY or the last pattern change. | not stated |
+| `octabam-previewvol-e202fa6.elemod` | PREVIEW VOL | see LICENSE | Sample previews (FUNC+YES, CUE+YES) play at the default AMP VOL, not the active track's. | not stated |
+| `octabam-quantize-live-rec-toggle-e202fa6.elemod` | QUANTIZE LIVE REC toggle | Zac-Kyoti | QUANTIZE LIVE REC from the front panel: hold [REC], tap [PLAY] to see it, tap again while the toast is up to invert it. | not stated |
+| `octabam-recorder-loop-fix-e202fa6.elemod` | RECORDER LOOP FIX | sambanks | ColdFire caves: the recorder loop click -- seek on a same-sample FLEX re-bind, keep its counter, record exactly the arm spacing, and repeat the last sample where sound-on-sound would play a zero. | hardware |
+| `octabam-slow-lfo-e202fa6.elemod` | SLOW LFO | nathangroth | LFO MULT gains 1/2X, 1/4X and 1/8X on audio and MIDI tracks: LFOs up to eight times slower. | hardware |
+| `octabam-temp-save-e202fa6.elemod` | TEMP SAVE | npp1993 | FUNC + YES temp-saves the active pattern and its Part; FUNC + NO reloads them. | hardware |
+| `octabam-track-solo-e202fa6.elemod` | TRACK SOLO | twwwy | Hold a track for 0.5 seconds, tap other tracks to join, release to restore. | hardware |
+| `octabam-vector-e202fa6.elemod` | VECTOR | repeat98 | Editable generative sample patterns; SRC generator and stock edit view. | port |
+
+**Checked:** each file converts with the converter's check (the linked image
+matches octabam's own build in every byte it changes), the ten link together
+with core-ot 0.42 and build, and no file holds a 16-byte run of the stock OS.
+"Modwerk's proof" is what Modwerk's manifest says of its own build. **These
+files have not run on a unit.**
+
+**Left out:** of Modwerk's 60 Octatrack modules, 19 carry DSP code (the
+converter takes ColdFire-only modules); 7 hook places core-ot 0.42 now owns as
+events; 10 get their keys, ticks, machines or project hooks from Modwerk's own
+base, which the converter does not map yet; 9 do not build or do not load
+here. TUNER, SCALE QUANTIZER, REPITCH, CC MAP and MIDI SCENES are this
+repository's v1.0 files, from octabam itself.
+
 ## Recovery
 
 If a build misbehaves, go back to stock:
@@ -168,7 +203,8 @@ elekloader never changes the bootloader.
 ## Licence
 
 MIT, from the code it is built from: octabam (Sam Banks), octatrick-modules
-(Tim Hastie) and octemu (Mark Roberts). Every notice is in [LICENSE](LICENSE).
+(Tim Hastie) and octemu (Mark Roberts), and for the `modwerk-e202fa6` files
+each Modwerk module's authors. Every notice is in [LICENSE](LICENSE).
 No file here contains Elektron firmware. Octatrack and Elektron are
 trademarks of Elektron Music Machines MAV AB. Nothing here is made or
 endorsed by Elektron.
